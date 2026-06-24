@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyPortal — Your Internet Cockpit</title>
+  <meta name="description" content="MyPortal: a personalized web workspace dashboard. Build project workspaces with website panels, notes, to-dos, screenshots, bookmarks, pomodoro timers and calendars." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark" data-bg="aurora">
+
+<a class="skip-link" href="#dashboard-grid">Skip to dashboard</a>
+
+<!-- ═══════════════════════════ TOP NAV ═══════════════════════════ -->
+<header class="topbar" role="banner">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span class="brand-mark-dot"></span></span>
+      <div class="brand-text">
+        <h1 class="brand-title">MyPortal</h1>
+        <p class="brand-subtitle">your internet cockpit</p>
+      </div>
+      <span class="brand-status" aria-hidden="true"><span class="status-dot"></span> online</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-search" class="icon-btn" type="button" aria-label="Global search (Ctrl K)" data-tooltip="Search · Ctrl K">
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span class="icon-btn-label">Search</span>
+      </button>
+
+      <button id="btn-focus" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle Focus Mode" data-tooltip="Focus Mode">
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>
+        <span class="icon-btn-label">Focus</span>
+      </button>
+
+      <button id="btn-appearance" class="icon-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Appearance settings" data-tooltip="Appearance">
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18 4.5 4.5 0 0 0 0-9 2.5 2.5 0 0 1 0-5 4.4 4.4 0 0 0 0-4z"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="16" r="1" fill="currentColor"/></svg>
+        <span class="icon-btn-label">Theme</span>
+      </button>
+
+      <button id="btn-add-widget" class="btn btn-primary" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" class="icon"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Widget
+      </button>
+
+      <div class="topbar-divider" aria-hidden="true"></div>
+
+      <button id="btn-export" class="icon-btn" type="button" aria-label="Export dashboard JSON" data-tooltip="Export">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 19h14"/></svg>
+        <span class="icon-btn-label">Export</span>
+      </button>
+      <button id="btn-import" class="icon-btn" type="button" aria-label="Import dashboard JSON" data-tooltip="Import">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M12 15V3"/><polyline points="7 8 12 3 17 8"/><path d="M5 19h14"/></svg>
+        <span class="icon-btn-label">Import</span>
+      </button>
+      <input type="file" id="import-file-input" accept="application/json" hidden aria-hidden="true" />
+
+      <button id="btn-activity" class="icon-btn" type="button" aria-label="Activity log" data-tooltip="Activity">
+        <svg viewBox="0 0 24 24" class="icon"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span class="icon-btn-label">Activity</span>
+      </button>
+    </div>
+  </div>
+  <div class="topbar-scanline" aria-hidden="true"></div>
+</header>
+
+<!-- ═══════════════════════ APPEARANCE POPOVER ═══════════════════════ -->
+<div class="popover" id="appearance-popover" hidden>
+  <h2 class="popover-title">Theme</h2>
+  <div class="theme-options" role="radiogroup" aria-label="Choose a theme">
+    <button class="theme-swatch" data-theme-option="dark"      role="radio" aria-checked="true"><span class="swatch swatch-dark"      aria-hidden="true"></span> Dark</button>
+    <button class="theme-swatch" data-theme-option="light"     role="radio" aria-checked="false"><span class="swatch swatch-light"     aria-hidden="true"></span> Light</button>
+    <button class="theme-swatch" data-theme-option="cyberpunk" role="radio" aria-checked="false"><span class="swatch swatch-cyberpunk" aria-hidden="true"></span> Cyberpunk</button>
+  </div>
+  <h2 class="popover-title">Background</h2>
+  <div class="bg-options" role="radiogroup" aria-label="Choose background">
+    <button class="bg-swatch" data-bg-option="aurora" role="radio" aria-checked="true">Aurora</button>
+    <button class="bg-swatch" data-bg-option="grid"   role="radio" aria-checked="false">Grid</button>
+    <button class="bg-swatch" data-bg-option="dots"   role="radio" aria-checked="false">Dots</button>
+    <button class="bg-swatch" data-bg-option="none"   role="radio" aria-checked="false">Plain</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ PROJECT WORKSPACE BAR ═══════════════════════ -->
+<nav class="workspace-bar" id="workspace-bar" aria-label="Project workspaces">
+  <div class="workspace-tabs" id="workspace-tabs" role="tablist" aria-label="Workspaces">
+    <!-- tabs injected by JS -->
+  </div>
+  <div class="workspace-bar-actions">
+    <button id="btn-new-workspace" class="ws-new-btn" type="button" aria-label="Create new workspace">
+      <svg viewBox="0 0 24 24" class="icon"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      New Project
+    </button>
+    <button id="btn-ws-presets" class="ws-preset-btn" type="button" aria-label="Browse workspace presets" data-tooltip="Start from a preset">
+      <svg viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════ MAIN DASHBOARD ═══════════════════════ -->
+<main id="dashboard-main">
+  <!-- Focus Mode banner (only visible in focus mode) -->
+  <div class="focus-banner" id="focus-banner" hidden>
+    <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>
+    <strong>Focus Mode</strong> — only Notes, To-do and Pomodoro widgets are shown. Other widgets are safely hidden.
+    <button type="button" id="btn-exit-focus">Exit Focus Mode</button>
+  </div>
+
+  <section class="dashboard-stats" aria-label="Dashboard statistics" id="dashboard-stats" hidden></section>
+
+  <section id="dashboard-grid" class="dashboard-grid" aria-label="Your widgets"></section>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <svg viewBox="0 0 24 24" class="empty-state-icon"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <h2 id="empty-state-heading">This project is empty</h2>
+    <p id="empty-state-sub">Add a website panel, notes, screenshots, a to-do list or anything else you need.</p>
+    <div class="empty-state-actions">
+      <button class="btn btn-primary" id="empty-state-add">
+        <svg viewBox="0 0 24 24" class="icon"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add your first widget
+      </button>
+      <button class="btn" id="empty-state-preset">
+        <svg viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Use a preset
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ═══════════════════════ ADD WIDGET MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="add-widget-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="add-widget-title">
+    <header class="modal-header">
+      <h2 id="add-widget-title">Add a widget</h2>
+      <button class="icon-btn modal-close" type="button" data-close-modal="add-widget-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </header>
+    <p class="modal-subtitle">Pick a building block for <strong id="add-widget-ws-name">this project</strong>. Add as many of each as you need.</p>
+    <div class="widget-type-grid" id="widget-type-grid" role="list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ WORKSPACE PRESETS MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="presets-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="presets-modal-title">
+    <header class="modal-header">
+      <h2 id="presets-modal-title">Workspace Presets</h2>
+      <button class="icon-btn" type="button" data-close-modal="presets-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </header>
+    <p class="modal-subtitle">Start a new project from a pre-built layout, or load a preset into your current project.</p>
+    <div id="preset-grid" class="preset-grid" role="list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ RENAME WORKSPACE MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="rename-ws-modal" hidden>
+  <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="rename-ws-title">
+    <header class="modal-header">
+      <h2 id="rename-ws-title">Rename project</h2>
+      <button class="icon-btn" type="button" data-close-modal="rename-ws-modal" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </header>
+    <form id="rename-ws-form">
+      <label>Project name<input type="text" id="rename-ws-input" maxlength="40" required placeholder="e.g. Final Year Project" /></label>
+      <div class="form-row-btns">
+        <button type="submit" class="btn btn-primary">Rename</button>
+        <button type="button" class="btn" data-close-modal="rename-ws-modal">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════════ COMMAND PALETTE ═══════════════════════ -->
+<div class="modal-overlay modal-overlay-top" id="command-palette" hidden>
+  <div class="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="command-input-row">
+      <svg viewBox="0 0 24 24" class="icon"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="17" x2="10" y2="17"/></svg>
+      <input type="text" id="command-input" placeholder="Type a command…" aria-label="Command" autocomplete="off" />
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="command-list" class="command-list" role="listbox"></ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ GLOBAL SEARCH ═══════════════════════ -->
+<div class="modal-overlay modal-overlay-top" id="search-modal" hidden>
+  <div class="command-palette" role="dialog" aria-modal="true" aria-label="Search dashboard">
+    <div class="command-input-row">
+      <svg viewBox="0 0 24 24" class="icon"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search notes, tasks, bookmarks, screenshots…" aria-label="Search" autocomplete="off" />
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="search-results" class="command-list" role="listbox"></ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════ ACTIVITY LOG ═══════════════════════ -->
+<aside class="activity-panel" id="activity-panel" aria-label="Activity log" hidden>
+  <header class="activity-panel-header">
+    <h2>Activity log</h2>
+    <div class="activity-panel-actions">
+      <button class="text-btn" id="btn-clear-activity" type="button">Clear</button>
+      <button class="icon-btn" id="btn-close-activity" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="icon"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </header>
+  <ul id="activity-list" class="activity-list"></ul>
+</aside>
+<div class="scrim" id="activity-scrim" hidden></div>
+
+<!-- ═══════════════════════ FOCUS MODE OVERLAY ═══════════════════════ -->
+<div class="focus-overlay" id="focus-overlay" hidden>
+  <div class="focus-overlay-inner">
+    <svg viewBox="0 0 24 24" class="focus-overlay-icon"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>
+    <h2>Focus Mode Active</h2>
+    <p>Notes · To-do · Pomodoro — scroll down to use them</p>
+    <button type="button" class="btn btn-primary" id="focus-overlay-dismiss">Go to my focus widgets</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════ TOASTS ═══════════════════════ -->
+<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ═══════════════════════ TEMPLATES ═══════════════════════ -->
+<template id="tpl-website-setup">
+  <form class="widget-setup-form" data-form="website">
+    <label>Panel title <span style="font-weight:400;">(optional)</span>
+      <input type="text" name="title" placeholder="e.g. GitHub" maxlength="40" />
+    </label>
+    <label>Website URL
+      <input type="text" inputmode="url" name="url" placeholder="example.com or https://example.com" required />
+    </label>
+    <p class="form-hint">Some sites (Google, GitHub, banking apps) block embedding for security. If the panel stays blank, use "open in new tab" instead.</p>
+    <button type="submit" class="btn btn-primary btn-block">Load website</button>
+  </form>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
